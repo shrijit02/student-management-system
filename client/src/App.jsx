@@ -284,6 +284,16 @@ function App() {
   const visibleStudents = students.filter((student) =>
     student.name.toLowerCase().includes(searchName.trim().toLowerCase()),
   );
+  const courseCount = new Set(students.map((student) => student.course)).size;
+  const studentsWithAge = students.filter(
+    (student) => typeof student.age === "number" && Number.isFinite(student.age),
+  );
+  const averageAge = studentsWithAge.length
+    ? Math.round(
+        studentsWithAge.reduce((total, student) => total + student.age, 0) /
+          studentsWithAge.length,
+      )
+    : "—";
 
   if (currentPath === "/learn") {
     return (
@@ -370,8 +380,10 @@ function App() {
         <div className="dashboard-heading">
           <div>
             <p className="eyebrow">Student management</p>
-            <h2>Student dashboard</h2>
-            <p className="description">Browse, search, and manage student records.</p>
+            <h2>Welcome to your dashboard</h2>
+            <p className="description">
+              Keep student information organized and up to date.
+            </p>
           </div>
           <button
             type="button"
@@ -383,6 +395,23 @@ function App() {
             <span>Add student</span>
           </button>
         </div>
+        <section className="dashboard-stats" aria-label="Student overview">
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-label">Total students</span>
+            <strong>{students.length}</strong>
+            <span className="dashboard-stat-note">Student records</span>
+          </article>
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-label">Courses</span>
+            <strong>{courseCount}</strong>
+            <span className="dashboard-stat-note">Represented in your directory</span>
+          </article>
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-label">Average age</span>
+            <strong>{averageAge}{averageAge !== "—" && <small> yrs</small>}</strong>
+            <span className="dashboard-stat-note">Based on available records</span>
+          </article>
+        </section>
         {feedback && !isStudentModalOpen && (
           <p
             className={`feedback feedback--${feedback.type}`}
@@ -405,7 +434,10 @@ function App() {
         )}
         <section className="student-list" aria-labelledby="student-list-heading">
           <div className="student-list-header">
-            <h2 id="student-list-heading">Students</h2>
+            <div>
+              <h2 id="student-list-heading">Student directory</h2>
+              <p>View and manage your student records.</p>
+            </div>
             <div className="student-search">
               <label htmlFor="search-name">Search by name</label>
               <input
@@ -434,18 +466,34 @@ function App() {
                 <table>
                   <thead>
                     <tr>
-                      <th scope="col">Name</th>
-                      <th scope="col">Email</th>
+                      <th scope="col">Student</th>
+                      <th scope="col">Phone number</th>
                       <th scope="col">Course</th>
+                      <th scope="col">Age</th>
+                      <th scope="col">Gender</th>
+                      <th scope="col">Year</th>
                       <th scope="col">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {visibleStudents.map((student) => (
                       <tr key={student._id}>
-                        <td>{student.name}</td>
-                        <td>{student.email}</td>
-                        <td>{student.course}</td>
+                        <td>
+                          <div className="student-identity">
+                            <span className="student-avatar" aria-hidden="true">
+                              {student.name.trim().charAt(0).toUpperCase()}
+                            </span>
+                            <span>
+                              <strong>{student.name}</strong>
+                              <small>{student.email}</small>
+                            </span>
+                          </div>
+                        </td>
+                        <td>{student.phoneNumber || "—"}</td>
+                        <td><span className="course-badge">{student.course}</span></td>
+                        <td>{student.age ?? "—"}</td>
+                        <td>{student.gender || "—"}</td>
+                        <td>{student.year || "—"}</td>
                         <td>
                           <div className="student-actions">
                             <button

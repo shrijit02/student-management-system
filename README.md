@@ -83,12 +83,16 @@ Authentication endpoints:
 - `GET /api/students` returns all students.
 - `GET /api/students?name=Rahul` searches names, ignoring case.
 - `GET /api/students/:id` returns one student.
-- `PUT /api/students/:id` updates a student using name, email, and course.
+- `PUT /api/students/:id` updates a student using name, email, phone number,
+  course, age, gender, and year of study.
 - `DELETE /api/students/:id` deletes a student.
 
 The name search matches the supplied text literally, including punctuation.
 Invalid student IDs return HTTP 400; valid IDs that are not found return 404.
-Updates require non-empty name, email, and course fields.
+Student records include a phone number, age (a whole number from 1 to 120),
+gender, and year of study in addition to name, email, and course. Gender and
+year of study use the options shown in the student form. Updates require all
+student fields.
 
 Run the API route tests with `npm test` from the server folder. The tests use
 in-memory test data and do not require a MongoDB connection.

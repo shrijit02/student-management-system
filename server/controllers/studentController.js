@@ -80,12 +80,23 @@ export async function updateStudent(request, response) {
     !studentData ||
     typeof studentData !== "object" ||
     Array.isArray(studentData) ||
-    !["name", "email", "course"].every(
+    !["name", "email", "phoneNumber", "course", "gender", "year"].every(
       (field) => typeof studentData[field] === "string" && studentData[field].trim(),
     )
   ) {
     return response.status(400).json({
-      message: "Name, email, and course are required.",
+      message: "Name, email, phone number, course, gender, and year of study are required.",
+    });
+  }
+
+  if (
+    typeof studentData.age !== "number" ||
+    !Number.isInteger(studentData.age) ||
+    studentData.age < 1 ||
+    studentData.age > 120
+  ) {
+    return response.status(400).json({
+      message: "Age must be a whole number between 1 and 120.",
     });
   }
 

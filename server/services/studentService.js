@@ -17,10 +17,10 @@ export async function getStudentRecordById(id) {
 }
 
 export async function updateStudentRecord(id, studentData) {
-  const { name, email, course } = studentData;
+  const { name, email, phoneNumber, course, age, gender, year } = studentData;
   return Student.findByIdAndUpdate(
     id,
-    { name, email, course },
+    { name, email, phoneNumber, course, age, gender, year },
     { new: true, runValidators: true },
   );
 }

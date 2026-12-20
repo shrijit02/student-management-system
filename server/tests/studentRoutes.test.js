@@ -115,7 +115,11 @@ test("updates a student and returns the saved record", async () => {
     body: JSON.stringify({
       name: "Rahul Updated",
       email: "rahul@example.test",
+      phoneNumber: "9876543210",
       course: "Science",
+      age: 20,
+      gender: "Male",
+      year: "2nd year",
       ignored: "not saved",
     }),
   });
@@ -124,7 +128,15 @@ test("updates a student and returns the saved record", async () => {
   assert.equal((await response.json()).name, "Rahul Updated");
   assert.deepEqual(lastUpdate, {
     id,
-    fields: { name: "Rahul Updated", email: "rahul@example.test", course: "Science" },
+    fields: {
+      name: "Rahul Updated",
+      email: "rahul@example.test",
+      phoneNumber: "9876543210",
+      course: "Science",
+      age: 20,
+      gender: "Male",
+      year: "2nd year",
+    },
     options: { new: true, runValidators: true },
   });
 
@@ -133,7 +145,15 @@ test("updates a student and returns the saved record", async () => {
 });
 
 test("rejects invalid updates and reports missing students", async () => {
-  const fields = { name: "Rahul", email: "rahul@example.test", course: "Math" };
+  const fields = {
+    name: "Rahul",
+    email: "rahul@example.test",
+    phoneNumber: "9876543210",
+    course: "Math",
+    age: 20,
+    gender: "Male",
+    year: "1st year",
+  };
   const update = (id, body) =>
     request(`${baseUrl}/${id}`, {
       method: "PUT",
@@ -145,6 +165,8 @@ test("rejects invalid updates and reports missing students", async () => {
   assert.equal((await update(students[0]._id, { ...fields, name: "  " })).status, 400);
   assert.equal((await update(students[0]._id, { name: "Rahul" })).status, 400);
   assert.equal((await update(students[0]._id, { ...fields, course: 42 })).status, 400);
+  assert.equal((await update(students[0]._id, { ...fields, age: 20.5 })).status, 400);
+  assert.equal((await update(students[0]._id, { ...fields, age: 121 })).status, 400);
   assert.equal((await update("507f1f77bcf86cd799439099", fields)).status, 404);
 });
 
